@@ -759,15 +759,16 @@ const CONFIG = {
   }
 
   /* ── 홈: 캐릭터 화보 카드 ── */
-  function posterCard(c) {
+  function posterCard(c, i) {
     const badges = (c.badges || []).map((b) => `<span class="pbadge ${b.c}">${b.t}</span>`).join('');
     const href = c.mode === 'tarot' ? '#/tarot' : `#/character/${c.id}`;
     const cta = c.mode === 'tarot' ? '카드 뽑으러 가기' : '무료로 보기';
+    const no = String((i || 0) + 1).padStart(2, '0');
     return `<a class="poster" href="${href}" aria-label="${c.name} ${c.cardSub}">
       <img src="${c.img}" alt="${c.name}" width="900" height="1200" loading="lazy" />
       <span class="poster-shade"></span>
       <span class="poster-badges">${badges}</span>
-      <span class="poster-cat">${c.cardCat}</span>
+      <span class="poster-no" aria-hidden="true">${no}</span>
       <span class="poster-body">
         <span class="poster-hanja">${c.hanja}</span>
         <span class="poster-title">${c.name}</span>
@@ -786,6 +787,7 @@ const CONFIG = {
         <span class="pcard-head">${badge}<span class="pcard-price">${PRICE_LABEL(p.price)}</span></span>
         <span class="pcard-title">${p.cardTitle || p.title}</span>
         <span class="pcard-line">${p.line || p.desc}</span>
+        <span class="pcard-go">미리 보기 <b aria-hidden="true">→</b></span>
       </a>`;
   }
 
@@ -853,7 +855,7 @@ const CONFIG = {
 
     let html = '';
     html += `<div class="feed-head"><h2>${cat === 'all' ? '지금 많이 보는 풀이' : CAT_LABEL[cat] + ' 풀이'}</h2><span>${cat === 'all' ? '오늘 가장 많이 열린 순' : '무료'}</span></div>`;
-    html += `<div class="poster-row">${chars.map(posterCard).join('')}</div>`;
+    html += `<div class="poster-row">${chars.map((c, i) => posterCard(c, i)).join('')}</div>`;
     if (cat === 'all') {
       html += goldBanner();
       html += tossBanner();
@@ -2183,11 +2185,17 @@ const CONFIG = {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
+  const REPORT_NUM = ['①', '②', '③', '④'];
+  function reportNum(r) {
+    const i = REPORT_NUM.indexOf(r && r.no);
+    return i >= 0 ? String(i + 1) : String((r && r.no) || '');
+  }
+
   function couponReportCard(r, unlocked) {
     const href = unlocked ? '#/report/' + r.id : CONFIG.littly;
     const attrs = unlocked ? '' : ' target="_blank" rel="noopener noreferrer"';
     return `<a class="cr-card ${unlocked ? 'is-open' : 'is-lock'}" href="${href}"${attrs} data-report-card="${r.id}">
-      <span class="cr-no">${r.no}</span>
+      <span class="cr-no">${reportNum(r)}</span>
       <span class="cr-body">
         <span class="cr-top"><b class="cr-name">${r.name}</b><span class="cr-price">${PRICE_LABEL(r.price)}</span></span>
         <span class="cr-full">${r.full}</span>
@@ -2220,9 +2228,9 @@ const CONFIG = {
         <p class="cc-sub">코드 1개당 1종을 고를 수 있어요. 선택한 뒤에는 바꿀 수 없어요.</p>
         <div class="cc-list">${W.REPORTS.map((r) => `
           <button class="cc-item" type="button" data-choose="${r.id}" aria-pressed="false">
-            <span class="cc-no">${r.no}</span>
+            <span class="cc-no">${reportNum(r)}</span>
             <span class="cc-body"><b>${r.name}</b><em>${r.full}</em><span>${r.line} · 정가 ${PRICE_LABEL(r.price)}</span></span>
-            <span class="cc-check" aria-hidden="true">○</span>
+            <span class="cc-check" aria-hidden="true"></span>
           </button>`).join('')}</div>
         <button class="btn btn-primary" type="button" id="btnChooseOpen" disabled>이 리포트 열기 →</button>
       </div>`;
@@ -2235,7 +2243,7 @@ const CONFIG = {
             const on = b2 === btn;
             b2.classList.toggle('is-on', on);
             b2.setAttribute('aria-pressed', on ? 'true' : 'false');
-            b2.querySelector('.cc-check').textContent = on ? '●' : '○';
+            b2.querySelector('.cc-check').textContent = on ? '✓' : '';
           });
           const goBtn = $('#btnChooseOpen');
           if (goBtn) goBtn.disabled = false;
