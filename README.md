@@ -18,6 +18,8 @@ saju-tarot-app/
 ├── style.css                           디자인 (다크 #0d0c11 · 금박 #e2b96f · 주홍 #d94a38 · 390px 기준)
 ├── app.js                              화면 로직 · 브랜드 설정(CONFIG) · 인물(CHARACTERS) · 후기(REVIEWS) · 상품(PRODUCTS)
 ├── engine.js                           계산 엔진 (사주 원국·오행·십성·세운 / 점성술 / 자미두수 / 베딕 점성술 / 타로 22장)
+├── coupon.js                           체험단 무료 쿠폰 코드 검증 (SHA-256 해시 집합 · 마스터 1 / W1 60 / W4 60)
+├── reports.js                          체험단 무료 심층 리포트 4종 생성 (연애·속마음 / MBTI / 2027 전환점 / 종합)
 ├── assets/                             캐릭터 화보 이미지 (900×1200 jpg + 360×480 썸네일)
 │   ├── doryeong.jpg  seonyeo.jpg  jami.jpg  byeol.jpg  tarot.jpg
 ├── assets/src/                         이미지 원본 PNG (배포에는 불필요 · zip에서 제외)
@@ -95,6 +97,21 @@ saju-tarot-app/
 
 정적 사이트이므로 폴더를 그대로 올리면 됩니다(Netlify Drop / Cloudflare Pages / GitHub Pages).
 `assets/src/`는 원본이라 배포 zip에서 빼면 용량이 1MB 이하로 줄어듭니다.
+
+- 라이브(체험단·미러): `https://dayoung-wolha.github.io/wolha-saju/` (GitHub Pages, `main` / root, 2026-12-22 오픈)
+- 본 주소: `https://wolha-saju.netlify.app` (Netlify 크레딧 리셋 2026-12-30 10:00 이후 같은 빌드로 배포 예약됨)
+- 체험단 쿠폰 코드표·검증 스크린샷: `downloads/wolha-campaign-kit-2026-12-22/` (워크스페이스, 저장소에는 해시만 있음)
+
+## 6-1. 2026-12-22 추가: 체험단 무료 쿠폰 · 무료 리포트 4종 · 카톡 1:1 상담
+
+- 결과 화면·홈의 `🎟️ 체험단 무료 쿠폰 입력` → `#/coupon`에서 코드 입력.
+  - `W1-XXXX` → 유료 리포트 4종 중 **1종 선택** 무료 열람 (`#/report/{id}`)
+  - `W4-XXXX` → **4종 전부** 무료 열람
+  - `WOLHA-MASTER-XXXX` → **마스터(무제한·4종 전부)**
+  - 코드 원문은 저장소에 없고 `coupon.js`의 SHA-256 해시 집합으로만 검증합니다(클라이언트 검증 · 서버 DRM 아님).
+- `#/report/{love|mbti|y2027|full}` — `reports.js`가 생년월일시·질문(선택)·MBTI(선택)로 심층 리포트를 브라우저 안에서 생성.
+- 상태는 `localStorage`에 저장: `wolha_coupon_v1`(이용권) · `wolha_last_input_v1`(마지막 생년월일) · `wolha_report_meta_v1`(질문·MBTI·카드 재뽑기 횟수).
+- 결과 화면 하단에 카톡 1:1 상담 버튼(`https://pf.kakao.com/_xgMtDX/chat`, 채널 `월하 사주 타로` `@wolha_moon`, 문구 `💬 카톡으로 1:1 질문하기 (질문 1개 2,900원)`) 추가. `app.js`의 `CONFIG.kakao`에서 링크를 바꿉니다.
 
 ## 7. 라이선스
 
