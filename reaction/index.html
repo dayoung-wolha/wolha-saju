@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+<meta name="theme-color" content="#FFF9F4" />
+<meta name="color-scheme" content="light" />
+<title>3초 순발력 테스트</title>
+<link rel="stylesheet" href="./toss-kit.css" />
+<link rel="stylesheet" href="./styles.css" />
+<style>/* 와플 버전: 토스 알림 동의 카드는 숨김 */
+.notify-card{display:none !important;}</style>
+</head>
+<body>
+<div class="app">
+
+  <header class="brand">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16"><path d="M13.4 2.2 6 13.1h4.6L9.6 21.8 18 10.3h-4.9z" fill="#FFF6EC"/></svg>
+    </span>
+    <span class="brand-name">3초 순발력 테스트</span>
+    <span class="brand-by">월하</span>
+  </header>
+
+  <!-- ── 시작 ───────────────────────────────── -->
+  <section id="view-start" class="view">
+    <p class="eyebrow">3라운드 · 약 25초</p>
+    <h1 class="lead">색이 바뀌면<br />바로 탭하세요</h1>
+
+    <div class="hero" aria-hidden="true">
+      <div class="hero-art" id="hero-art"></div>
+    </div>
+
+    <ul class="steps">
+      <li><b>1라운드</b> 색이 바뀌는 순간 탭 <span>1회</span></li>
+      <li><b>2라운드</b> 같은 방식으로 <span>3회</span></li>
+      <li><b>3라운드</b> 초록만 탭, 주황은 참기 <span>4번</span></li>
+    </ul>
+
+    <p class="intro">세 라운드가 끝나면 내 반응속도(ms), 두뇌 순발력 등급, 동체시력 동물까지 한 장으로 나와요.</p>
+
+    <button class="btn-primary" id="btn-start" type="button">측정 시작하기</button>
+    <button class="link-btn center" id="btn-resume" type="button" hidden>지난 기록 보기</button>
+
+    <p class="footnote small">재미로 보는 컨디션 측정이에요. 의학적 검사가 아니고, 수면·카페인·기기 상태에 따라 달라져요.<br />기록은 이 기기 안에만 저장돼요.</p>
+  </section>
+
+  <!-- ── 측정 ───────────────────────────────── -->
+  <section id="view-test" class="view" hidden>
+    <div class="quiz-top">
+      <p class="step" id="test-step">1라운드 · 첫 반응</p>
+      <div class="dots" id="test-dots" aria-hidden="true"></div>
+    </div>
+
+    <h1 class="lead quiz-q" id="test-q">곧 색이 바뀌어요</h1>
+    <p class="quiz-sub" id="test-sub">바뀌는 순간, 화면을 탭하세요. 3초를 넘기면 다음으로 넘어가요.</p>
+
+    <button class="stage" id="stage" type="button" aria-label="반응 측정 화면">
+      <span class="stage-sym" id="stage-sym" aria-hidden="true"></span>
+      <span class="stage-t" id="stage-t">준비…</span>
+      <span class="stage-s" id="stage-s">색이 바뀌면 탭</span>
+    </button>
+
+    <p class="ms-read" id="ms-read" aria-live="polite"></p>
+
+    <p class="footnote small" id="test-foot">손가락은 화면을 덮지 말고, 살짝 띄워 두세요.</p>
+  </section>
+
+  <!-- ── 결과 ───────────────────────────────── -->
+  <section id="view-result" class="view" hidden>
+    <p class="eyebrow">나의 순발력</p>
+
+    <div class="score-card">
+      <div class="ring-wrap">
+        <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+          <circle cx="60" cy="60" r="52" fill="none" stroke="#F6E7DB" stroke-width="12" />
+          <circle id="ring-arc" cx="60" cy="60" r="52" fill="none" stroke="#FF6A4D" stroke-width="12"
+                  stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="326.7"
+                  transform="rotate(-90 60 60)" />
+        </svg>
+        <div class="ring-in">
+          <p class="score-num"><span id="res-ms">0</span><em>ms</em></p>
+          <p class="score-cap">3회 평균 반응속도</p>
+        </div>
+      </div>
+      <p class="grade-pill" id="res-grade">두뇌 순발력 A등급</p>
+      <p class="grade-sub" id="res-animal">동체시력 매</p>
+    </div>
+
+    <div class="beast-card">
+      <div class="beast-emoji" id="beast-emoji" aria-hidden="true"></div>
+      <div class="beast-body">
+        <p class="beast-name" id="beast-name"></p>
+        <p class="beast-tag" id="beast-tag"></p>
+        <p class="beast-sum" id="beast-sum"></p>
+      </div>
+    </div>
+
+    <h3 class="section-title">내 기록 자세히</h3>
+    <div class="detail-card">
+      <p class="detail-t">반응속도</p>
+      <div class="rows" id="res-rows"></div>
+      <div class="detail-line">
+        <span>색 구분</span>
+        <b id="res-color">맞힘 2 / 2 · 실수 0</b>
+      </div>
+      <p class="detail-note" id="res-bench">참고로, 화면을 보고 손이 반응하는 시간은 대체로 200~300ms 사이예요. 환경에 따라 차이가 커요.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="mini-card good">
+        <p class="mini-t">이런 점이 강해요</p>
+        <ul class="mini-list" id="res-good"></ul>
+      </div>
+      <div class="mini-card weak">
+        <p class="mini-t">이건 챙겨봐요</p>
+        <ul class="mini-list" id="res-care"></ul>
+      </div>
+    </div>
+
+    <div class="mate-card">
+      <div class="mate-emoji" id="mate-emoji" aria-hidden="true">🤝</div>
+      <div class="mate-body">
+        <p class="mate-name">잘 맞는 짝</p>
+        <p class="mate-why" id="res-mate"></p>
+      </div>
+    </div>
+
+    <h3 class="section-title">오늘의 루틴</h3>
+    <div class="plan-card" id="plan-lock">
+      <p class="plan-t">집중력·순발력을 올리는 오늘의 루틴</p>
+      <p class="plan-b" id="plan-b">광고를 보면 오늘 날짜에 맞춘 루틴 3개와 30초 미션이 열려요.</p>
+      <button class="btn-reward" id="plan-open" type="button">광고 보고 루틴 열기</button>
+    </div>
+    <p class="msg-note" id="plan-note" hidden></p>
+    <div class="plan-body" id="plan-body" hidden>
+      <p class="plan-lead" id="plan-lead">오늘의 루틴이에요. 하나만 골라 지금 해봐요.</p>
+      <ul class="plan-tips" id="plan-tips"></ul>
+      <p class="plan-check-t">오늘의 30초 미션</p>
+      <button class="check" id="plan-mission" type="button">
+        <span class="box" aria-hidden="true">✓</span><span id="plan-mission-t"></span>
+      </button>
+    </div>
+
+    <div class="notify-card">
+      <div class="notify-body">
+        <p class="notify-t">매일 저녁, 오늘의 순발력 루틴</p>
+        <p class="notify-b">하루 한 번 알림으로 루틴 하나를 받아요.</p>
+      </div>
+      <button class="btn-ghost notify-btn" id="tk-notify-btn" type="button">알림 받기</button>
+      <p class="msg-note" id="tk-notify-msg" hidden></p>
+    </div>
+
+    <div class="actions">
+      <button class="btn-primary" id="btn-share" type="button" data-tk-share>친구에게 공유하기</button>
+      <button class="btn-ghost" id="btn-card" type="button">결과 카드 이미지로 저장</button>
+      <button class="btn-ghost" id="btn-again" type="button">다시 측정하기</button>
+    </div>
+
+    <h3 class="section-title">최근 기록</h3>
+    <div class="history" id="history"></div>
+
+    <p class="footnote small">재미로 보는 컨디션 측정이에요. 의학적 검사가 아니에요.<br />기록은 이 기기 안에만 저장돼요.</p>
+  </section>
+</div>
+
+<!-- ── 공유 카드 시트 ───────────────────────── -->
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-inner">
+    <div class="sheet-head">
+      <p class="sheet-title">내 순발력 카드</p>
+      <button class="icon-btn" id="btn-sheet-close" type="button" aria-label="닫기">✕</button>
+    </div>
+    <p class="sheet-sub">1080×1350 이미지로 저장돼요 · 길게 눌러 저장해도 돼요</p>
+    <div class="sheet-preview"><img id="share-img" alt="내 순발력 결과 카드" /></div>
+    <div class="sheet-actions">
+      <a class="btn-primary" id="btn-download" download="3초순발력테스트.png" href="#">이미지 저장</a>
+      <button class="btn-ghost" id="btn-native-share" type="button" hidden>공유하기</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://waffleweb.co/sdk.js" async></script>
+<script src="./toss-kit.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>

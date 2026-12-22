@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+<meta name="theme-color" content="#FFFCF3" />
+<meta name="color-scheme" content="light" />
+<title>1분 돈길 테스트</title>
+<link rel="stylesheet" href="./toss-kit.css" />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<div class="app">
+
+  <header class="brand">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="16" height="16"><circle cx="8.6" cy="15.4" r="3.4" fill="none" stroke="#FFF6E2" stroke-width="2"/><path d="M11.6 13.2 17.4 7.4" stroke="#FFF6E2" stroke-width="2" stroke-linecap="round"/><circle cx="17.6" cy="6.6" r="1.6" fill="#FFF6E2"/></svg>
+    </span>
+    <span class="brand-name">1분 돈길 테스트</span>
+    <span class="brand-by">월하</span>
+  </header>
+
+  <!-- ── 시작 ───────────────────────────────── -->
+  <section id="view-start" class="view">
+    <p class="eyebrow">7문항 · 1분</p>
+    <h1 class="lead">내 돈길은<br />어떤 캐릭터일까?</h1>
+
+    <div class="hero" aria-hidden="true">
+      <div class="hero-art" id="hero-art"></div>
+    </div>
+
+    <p class="intro">가볍게 고르는 7문항이면 내 돈길 캐릭터, 0원으로 시작하는 부업 루트, 피해야 할 돈 새는 습관까지 한 번에 나와요.</p>
+
+    <button class="btn-primary" id="btn-start" type="button">테스트 시작하기</button>
+    <button class="link-btn center" id="btn-resume" type="button" hidden>지난 결과 이어 보기</button>
+
+    <p class="footnote small">재미로 보는 테스트예요. 수익을 보장하지 않아요.<br />고른 답은 이 기기 안에만 남아요.</p>
+  </section>
+
+  <!-- ── 문항 ───────────────────────────────── -->
+  <section id="view-quiz" class="view" hidden>
+    <div class="quiz-top">
+      <p class="step" id="quiz-step">1 / 7</p>
+      <div class="dots" id="quiz-dots" aria-hidden="true"></div>
+    </div>
+
+    <h1 class="lead quiz-q" id="quiz-q"></h1>
+    <p class="quiz-sub">정답은 없어요. 끌리는 쪽을 눌러 주세요.</p>
+
+    <div class="options" id="quiz-options"></div>
+
+    <button class="link-btn center" id="btn-quiz-back" type="button">이전으로</button>
+    <p class="footnote small">고른 답은 기기 안에만 남아요.</p>
+  </section>
+
+  <!-- ── 결과 ───────────────────────────────── -->
+  <section id="view-result" class="view" hidden>
+    <p class="eyebrow">나의 돈길 캐릭터</p>
+    <h1 class="lead" id="res-title">콘텐츠 크리에이터형</h1>
+    <p class="res-tag" id="res-tag"></p>
+
+    <div class="char-card" id="char-card">
+      <div class="char-art" id="char-art" aria-hidden="true"></div>
+      <p class="char-sum" id="char-sum"></p>
+    </div>
+
+    <h3 class="section-title">나의 돈길 지도</h3>
+    <div class="axis-card">
+      <div class="axis" id="axis-0">
+        <div class="axis-head"><span class="axis-l" id="axis-l-0"></span><span class="axis-r" id="axis-r-0"></span></div>
+        <div class="axis-bar"><i id="axis-fill-0"></i></div>
+      </div>
+      <div class="axis" id="axis-1">
+        <div class="axis-head"><span class="axis-l" id="axis-l-1"></span><span class="axis-r" id="axis-r-1"></span></div>
+        <div class="axis-bar"><i id="axis-fill-1"></i></div>
+      </div>
+      <div class="axis" id="axis-2">
+        <div class="axis-head"><span class="axis-l" id="axis-l-2"></span><span class="axis-r" id="axis-r-2"></span></div>
+        <div class="axis-bar"><i id="axis-fill-2"></i></div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="mini-card good">
+        <p class="mini-t">돈길 강점</p>
+        <ul class="mini-list" id="res-good"></ul>
+      </div>
+      <div class="mini-card weak">
+        <p class="mini-t">돈 새는 습관</p>
+        <ul class="mini-list" id="res-weak"></ul>
+      </div>
+    </div>
+
+    <h3 class="section-title">0원으로 시작하는 부업 루트</h3>
+    <div class="routes" id="res-routes"></div>
+
+    <h3 class="section-title">찰떡 파트너</h3>
+    <div class="mate-card">
+      <div class="mate-emoji" id="mate-emoji" aria-hidden="true"></div>
+      <div class="mate-body">
+        <p class="mate-name" id="mate-name"></p>
+        <p class="mate-why" id="mate-why"></p>
+      </div>
+    </div>
+
+    <h3 class="section-title">오늘의 돈길 팁</h3>
+    <article class="tip-card">
+      <p class="tip-date" id="tip-date"></p>
+      <p class="tip-text" id="tip-text"></p>
+      <p class="tip-sub" id="tip-sub"></p>
+    </article>
+
+    <div class="plan-card" id="plan-lock">
+      <p class="plan-t">오늘의 돈길 액션 플랜</p>
+      <p class="plan-b" id="plan-b">광고를 보면 이 유형에 맞는 상황별 돈길 액션 팁 3개와 오늘 해볼 체크리스트가 열려요.</p>
+      <button class="btn-reward" id="plan-open" type="button">광고 보고 플랜 열기</button>
+    </div>
+    <p class="msg-note" id="plan-note" hidden></p>
+    <div class="plan-body" id="plan-body" hidden>
+      <p class="plan-lead">내 유형에 맞춘 오늘의 돈길 액션이에요. 하나만 골라 해봐요.</p>
+      <ul class="plan-tips" id="plan-tips"></ul>
+      <p class="plan-check-t">오늘 해볼 체크리스트</p>
+      <div class="checks" id="plan-checks"></div>
+    </div>
+
+    <div class="notify-card">
+      <div class="notify-body">
+        <p class="notify-t">매일 아침, 오늘의 돈길 팁</p>
+        <p class="notify-b">하루 한 번 알림으로 내 유형에 맞는 팁을 받아요.</p>
+      </div>
+      <button class="btn-ghost notify-btn" id="tk-notify-btn" type="button">알림 받기</button>
+      <p class="msg-note" id="tk-notify-msg" hidden></p>
+    </div>
+
+    <div class="actions">
+      <button class="btn-primary" id="btn-share" type="button" data-tk-share>친구에게 공유하기</button>
+      <button class="btn-ghost" id="btn-card" type="button">결과 카드 이미지로 저장</button>
+      <button class="btn-ghost" id="btn-again" type="button">다시 테스트하기</button>
+    </div>
+
+    <p class="footnote small">재미로 보는 테스트예요. 수익을 보장하지 않고, 중요한 결정의 근거로 쓰지 마세요.<br />답과 결과는 이 기기 안에만 저장돼요.</p>
+  </section>
+</div>
+
+<!-- ── 공유 카드 시트 ───────────────────────── -->
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-inner">
+    <div class="sheet-head">
+      <p class="sheet-title">내 돈길 캐릭터 카드</p>
+      <button class="icon-btn" id="btn-sheet-close" type="button" aria-label="닫기">✕</button>
+    </div>
+    <p class="sheet-sub">1080×1350 이미지로 저장돼요</p>
+    <div class="sheet-preview"><img id="share-img" alt="내 돈길 캐릭터 결과 카드" /></div>
+    <div class="sheet-actions">
+      <a class="btn-primary" id="btn-download" download="1분돈길테스트.png" href="#">이미지 저장</a>
+      <button class="btn-ghost" id="btn-native-share" type="button" hidden>공유하기</button>
+    </div>
+  </div>
+</div>
+
+<script src="./toss-kit.js"></script>
+<script src="./app.js"></script>
+<script src="https://waffleweb.co/sdk.js" async></script>
+<script>
+/* 와플(웹)에서는 토스 알림 동의 UI가 없으니 알림 카드를 숨긴다 */
+(function () {
+  if (window.ReactNativeWebView) return;
+  var card = document.querySelector('.notify-card');
+  if (card) card.hidden = true;
+})();
+</script>
+</body>
+</html>

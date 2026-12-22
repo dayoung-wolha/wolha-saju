@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "kpop_fan_korean",
+      "front_man": "lyric_tutor",
+      "aliases": [
+        "kpop_fan_korean",
+        "lyric_tutor"
+      ],
+      "url": "kpop_fan_korean"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

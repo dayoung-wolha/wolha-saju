@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+<meta name="theme-color" content="#F7F8FA" />
+<meta name="color-scheme" content="light" />
+<title>오늘의 두뇌 트레이닝</title>
+<link rel="stylesheet" href="./toss-kit.css" />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<div class="app">
+
+  <header class="brand">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="17" height="17">
+        <circle cx="12" cy="12" r="8.6" fill="none" stroke="#FFF" stroke-width="2" opacity="0.55"/>
+        <circle cx="12" cy="12" r="5.2" fill="none" stroke="#FFF" stroke-width="2"/>
+        <circle cx="12" cy="12" r="1.9" fill="#FFF"/>
+      </svg>
+    </span>
+    <span class="brand-name">오늘의 두뇌 트레이닝</span>
+    <span class="brand-by">월하</span>
+  </header>
+
+  <!-- ── 시작 ───────────────────────────────── -->
+  <section id="view-start" class="view">
+    <p class="eyebrow">하루 1분 · 3단계</p>
+    <h1 class="lead">오늘 내 두뇌는<br />몇 살일까요?</h1>
+
+    <div class="day-card" id="day-card">
+      <div class="day-head">
+        <p class="day-date" id="start-date">오늘</p>
+        <p class="day-stamp" id="start-stamp" hidden></p>
+      </div>
+      <p class="day-title" id="start-title">오늘 기록이 아직 없어요</p>
+      <p class="day-sub" id="start-sub">1분만 집중하면 두뇌 나이와 집중력 점수가 나와요.</p>
+      <div class="day-rows" id="start-rows" hidden></div>
+    </div>
+
+    <div class="steps">
+      <div class="step-card">
+        <span class="step-no">1</span>
+        <p class="step-t">숫자 기억</p>
+        <p class="step-b">잠깐 보여 준 숫자를 순서대로</p>
+      </div>
+      <div class="step-card">
+        <span class="step-no">2</span>
+        <p class="step-t">색깔 반응</p>
+        <p class="step-b">글자가 아닌 색을 빠르게</p>
+      </div>
+      <div class="step-card">
+        <span class="step-no">3</span>
+        <p class="step-t">빠른 계산</p>
+        <p class="step-b">눈으로 푸는 암산 다섯 문제</p>
+      </div>
+    </div>
+
+    <button class="btn-primary" id="btn-start" type="button">1분 훈련 시작하기</button>
+    <button class="link-btn center" id="btn-resume" type="button" hidden>오늘 기록 보기</button>
+
+    <p class="footnote small">훈련 기록으로 계산한 재미용 지표예요. 의학적 진단이 아니에요.<br />기록은 이 기기 안에만 저장돼요.</p>
+  </section>
+
+  <!-- ── 진행 ───────────────────────────────── -->
+  <section id="view-stage" class="view" hidden>
+    <div class="stage-top">
+      <p class="step" id="stage-step">1 / 3</p>
+      <div class="dots" id="stage-dots" aria-hidden="true"></div>
+    </div>
+
+    <h1 class="lead stage-q" id="stage-title">숫자를 기억해 보세요</h1>
+    <p class="stage-sub" id="stage-sub">잠깐 보여 드릴게요.</p>
+
+    <div class="pad" id="pad" hidden></div>
+    <div class="stage-area" id="stage-area"></div>
+    <div class="stage-foot" id="stage-foot"></div>
+  </section>
+
+  <!-- ── 결과 ───────────────────────────────── -->
+  <section id="view-result" class="view" hidden>
+    <p class="eyebrow" id="res-date">오늘의 기록</p>
+
+    <div class="score-card">
+      <div class="score-top">
+        <span class="grade-badge" id="res-grade">S</span>
+        <p class="score-label">오늘의 집중력 점수</p>
+      </div>
+      <p class="score-num"><span id="res-score">0</span><small>점</small></p>
+      <p class="score-age">오늘의 두뇌 나이 <b id="res-age">0</b>세</p>
+      <p class="score-cap" id="res-cap"></p>
+    </div>
+
+    <div class="cmp-card" id="cmp-card">
+      <p class="cmp-t" id="cmp-t">어제 기록</p>
+      <p class="cmp-b" id="cmp-b"></p>
+    </div>
+
+    <h3 class="section-title">영역별 기록</h3>
+    <div class="area-card">
+      <div class="area">
+        <div class="area-head"><span class="area-n">기억력</span><span class="area-v" id="area-v-0">0점</span></div>
+        <div class="area-bar"><i id="area-fill-0"></i></div>
+        <p class="area-d" id="area-d-0"></p>
+      </div>
+      <div class="area">
+        <div class="area-head"><span class="area-n">반응 속도</span><span class="area-v" id="area-v-1">0점</span></div>
+        <div class="area-bar"><i id="area-fill-1"></i></div>
+        <p class="area-d" id="area-d-1"></p>
+      </div>
+      <div class="area">
+        <div class="area-head"><span class="area-n">계산</span><span class="area-v" id="area-v-2">0점</span></div>
+        <div class="area-bar"><i id="area-fill-2"></i></div>
+        <p class="area-d" id="area-d-2"></p>
+      </div>
+    </div>
+
+    <h3 class="section-title">최근 기록</h3>
+    <div class="week-card">
+      <div class="week" id="week-list"></div>
+      <p class="week-empty" id="week-empty" hidden>아직 기록이 하나예요. 내일도 하면 비교해 드려요.</p>
+    </div>
+
+    <h3 class="section-title">인지 영역별 분석 팁</h3>
+    <div class="plan-card" id="tk-deep-lock">
+      <p class="plan-t">오늘 기록 자세히 보기</p>
+      <p class="plan-b">광고를 보면 영역별로 어디가 강하고 어디를 더 훈련하면 좋은지, 오늘 해 볼 1분 훈련을 알려 드려요.</p>
+      <button class="btn-reward" id="tk-deep-open" type="button">광고 보고 분석 팁 열기</button>
+    </div>
+    <p class="msg-note" id="tk-deep-note" hidden></p>
+    <div class="plan-body" id="tk-deep-body" hidden></div>
+
+    <div class="notify-card">
+      <div class="notify-body">
+        <p class="notify-t">매일 아침, 1분 두뇌 훈련</p>
+        <p class="notify-b">하루 한 번 알림으로 오늘의 훈련을 잊지 않게 챙겨 드려요.</p>
+      </div>
+      <button class="btn-ghost notify-btn" id="tk-notify-btn" type="button">알림 받기</button>
+      <p class="msg-note" id="tk-notify-msg" hidden></p>
+    </div>
+
+    <div class="actions">
+      <button class="btn-primary" id="btn-share" type="button" data-tk-share>친구에게 공유하기</button>
+      <button class="btn-ghost" id="btn-card" type="button">결과 카드 이미지로 저장</button>
+      <button class="btn-ghost" id="btn-again" type="button">한 번 더 훈련하기</button>
+    </div>
+
+    <p class="footnote small">훈련 기록으로 계산한 재미용 지표예요. 의학적 진단이 아니에요.<br />기록은 이 기기 안에만 저장돼요.</p>
+  </section>
+</div>
+
+<!-- ── 공유 카드 시트 ───────────────────────── -->
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-inner">
+    <div class="sheet-head">
+      <p class="sheet-title">오늘의 두뇌 기록 카드</p>
+      <button class="icon-btn" id="btn-sheet-close" type="button" aria-label="닫기">✕</button>
+    </div>
+    <p class="sheet-sub">1080×1350 이미지로 저장돼요</p>
+    <div class="sheet-preview"><img id="share-img" alt="오늘의 두뇌 트레이닝 결과 카드" /></div>
+    <div class="sheet-actions">
+      <a class="btn-primary" id="btn-download" download="오늘의두뇌트레이닝.png" href="#">이미지 저장</a>
+      <button class="btn-ghost" id="btn-native-share" type="button" hidden>공유하기</button>
+    </div>
+  </div>
+</div>
+
+<script src="./toss-kit.js"></script>
+<script src="./app.js"></script>
+<script>
+  /* 웹(와플) 배포용 — 토스 밖에서는 알림 동의를 켤 수 없어 알림 카드를 숨깁니다. */
+  if (!window.ReactNativeWebView) {
+    var _nc = document.querySelector('.notify-card');
+    if (_nc) _nc.hidden = true;
+  }
+</script>
+<script src="https://waffleweb.co/sdk.js" async></script>
+</body>
+</html>

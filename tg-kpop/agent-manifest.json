@@ -1,0 +1,87 @@
+{
+  "brand": "Fan Korean · K-pop lyrics & fandom tutor",
+  "networks": [
+    {
+      "name": "kpop_fan_korean",
+      "front_man": "lyric_tutor",
+      "hocon": "./kpop_fan_korean.network.json",
+      "description": "Break a line of Korean into syllable blocks, romanisation and sound changes in your browser, then let three agents teach the grammar, the fandom nuance and a line you can say tonight.",
+      "tags": [
+        "agentified-website",
+        "korean",
+        "kpop",
+        "language-learning",
+        "romaja",
+        "fandom"
+      ],
+      "sample_queries": [
+        "Break down this line and teach me how to sing it: 너의 목소리가 나를 깨워",
+        "Why does 같이 sound like gachi? Explain the sound change.",
+        "What does 최애 mean, and when should I not use it?",
+        "Give me a line I can write in a fan letter tonight. My Korean is A2.",
+        "Practise 응원봉 with me, and put the lesson on the page.",
+        "Send this to a fan club and buy me a ticket for the concert."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://generativelanguage.googleapis.com/v1beta/openai",
+    "mock": false,
+    "byok_router": "https://generativelanguage.googleapis.com/v1beta/openai"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Page-local actions only. This studio calls no other agent site."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "kpop_fan_korean",
+    "front_man": "lyric_tutor",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#6b4bff",
+    "accent": "#ff5c8a"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "kpop_fan_korean",
+        "front_man": "lyric_tutor",
+        "aliases": [
+          "kpop_fan_korean",
+          "lyric_tutor"
+        ],
+        "url": "kpop_fan_korean"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_site_state",
+      "analyze_line",
+      "lookup_library",
+      "build_practice",
+      "publish_lesson"
+    ]
+  }
+}

@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<!-- ⚠️ 이 파일은 telegram-build/make_tg_page.py 가 saju-tarot-app/index.html 에서 자동 생성합니다.
+     직접 고치지 말고 원본(index.html·app.js·style.css)을 고친 뒤 다시 생성하세요. -->
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#0d0c11" />
+<meta name="description" content="달빛 아래, 내 사주와 별을 읽는 곳. 월하 도령의 연애·속마음 사주, 아기 선녀의 2027 신년운세, 별의 서기의 점성술, 자미 현인의 자미두수까지 무료로 확인해 보세요." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="월하 月下 · 사주와 타로" />
+<meta property="og:description" content="생년월일 하나로 사주 원국·오행·2027 운세, 점성술과 자미두수까지. 마음에 걸린 일은 카드 세 장으로. 무료로 바로 확인해 보세요." />
+<meta property="og:image" content="https://wolha-saju.netlify.app/assets/doryeong.jpg" />
+<meta name="apple-mobile-web-app-title" content="월하" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<title>월하 · 무료 사주·타로</title>
+
+<!-- 폰트: 인터넷이 없으면 시스템 폰트로 자동 대체됩니다 -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;700&family=Song+Myung&display=swap" rel="stylesheet" />
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230d0c11'/%3E%3Cpath d='M21 8a9 9 0 1 0 0 16A7 7 0 0 1 21 8z' fill='%23e2b96f'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="../style.css" />
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+/* ── 텔레그램 미니앱 초기화 ──
+   텔레그램 밖(일반 브라우저)에서 열면 window.Telegram 이 없으므로 아무 것도 하지 않고
+   평소 웹앱 그대로 동작합니다. */
+(function () {
+  var tg = window.Telegram && window.Telegram.WebApp;
+  if (!tg) return;
+  document.documentElement.setAttribute('data-tg', '1');
+  try {
+    tg.ready();
+    tg.expand();
+    if (tg.setHeaderColor) tg.setHeaderColor('#0d0c11');
+    if (tg.setBackgroundColor) tg.setBackgroundColor('#0d0c11');
+    if (tg.isVersionAtLeast && tg.isVersionAtLeast('7.7') && tg.disableVerticalSwipes) {
+      tg.disableVerticalSwipes();
+    }
+  } catch (e) {}
+  document.addEventListener('DOMContentLoaded', function () {
+    if (!tg.BackButton) return;
+    function sync() {
+      try {
+        if (location.hash && location.hash !== '#/' && location.hash !== '#') tg.BackButton.show();
+        else tg.BackButton.hide();
+      } catch (e) {}
+    }
+    sync();
+    window.addEventListener('hashchange', sync);
+    try { tg.BackButton.onClick(function () { history.back(); }); } catch (e) {}
+  });
+})();
+</script>
+<script src="https://sad.adsgram.ai/js/sad.min.js"></script>
+<script>
+/* ── AdsGram 광고 (텔레그램 안에서만 동작) ──
+   노출 지점: 사주·점성술·자미두수·타로 '결과' 화면이 처음 열릴 때 1회.
+   텔레그램 밖(일반 브라우저)에서는 window.Telegram 이 없어 아무 것도 하지 않는다. */
+(function () {
+  var BLOCK_ID = 'int-65150';
+  var fired = false;
+  window.__tgAdShow = function () {
+    if (fired) return;
+    fired = true;
+    try {
+      if (!window.Adsgram || !window.Telegram || !window.Telegram.WebApp) return;
+      window.Adsgram.init({ blockId: BLOCK_ID }).show().catch(function () {});
+    } catch (e) {}
+  };
+  var IDS = ['screen-saju-result', 'screen-astro-result', 'screen-ziwei-result', 'screen-tarot-read'];
+  document.addEventListener('DOMContentLoaded', function () {
+    for (var i = 0; i < IDS.length; i++) {
+      (function (el) {
+        if (!el) return;
+        new MutationObserver(function () {
+          if (el.classList.contains('is-active')) window.__tgAdShow();
+        }).observe(el, { attributes: true, attributeFilter: ['class'] });
+      })(document.getElementById(IDS[i]));
+    }
+  });
+})();
+</script>
+</head>
+<body>
+<div class="app" id="app">
+  <!-- ── 상단 바 ── -->
+  <header class="topbar">
+    <a class="brand" href="#/" aria-label="월하 홈으로">
+      <span class="brand-moon" aria-hidden="true"></span>
+      <span class="brand-name" data-brand>월하</span>
+      <span class="brand-hanja" data-brand-hanja>月下</span>
+    </a>
+    <div class="topbar-right">
+      <button class="topbar-reset" id="btnRestart" type="button" hidden>처음으로</button>
+      <a class="topbar-talk" href="https://litt.ly/wolha.saju" target="_blank" rel="noopener noreferrer" data-chat-link>1:1 상담</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ═══════════ 홈 ═══════════ -->
+    <section class="screen is-active" id="screen-home">
+      <div class="hero">
+        <div class="hero-glow" aria-hidden="true"></div>
+        <p class="hero-kicker">月下 · 사주 &amp; 타로</p>
+        <h1 class="hero-title">오늘 밤,<br />내 마음을 읽는 시간</h1>
+        <p class="hero-sub">네 명의 인물이 사주·별·카드로 당신의 흐름을 읽어드려요.<br />생년월일 하나면 무료로 시작할 수 있어요.</p>
+      </div>
+
+      <nav class="cat-tabs" id="catTabs" aria-label="카테고리">
+        <button class="cat is-on" type="button" data-cat="all" aria-pressed="true">전체</button>
+        <button class="cat" type="button" data-cat="love" aria-pressed="false">연애·재회</button>
+        <button class="cat" type="button" data-cat="newyear" aria-pressed="false">신년운세</button>
+        <button class="cat" type="button" data-cat="star" aria-pressed="false">자미두수·점성술</button>
+        <button class="cat" type="button" data-cat="tarot" aria-pressed="false">타로</button>
+      </nav>
+
+      <div id="storeFeed" class="store-feed"></div>
+    </section>
+
+    <!-- ═══════════ 인물별 입력 ═══════════ -->
+    <section class="screen" id="screen-saju">
+      <div class="section-head">
+        <button class="back" type="button" data-go="#/" aria-label="뒤로">‹</button>
+        <div>
+          <p class="kicker" id="entryKicker">사주 리포트</p>
+          <h2 id="entryTitle">태어난 순간을 알려주세요</h2>
+        </div>
+      </div>
+
+      <div id="entryHead"></div>
+
+      <form id="sajuForm" class="card form-card" autocomplete="off" novalidate>
+        <div class="field">
+          <label class="field-label" for="f-name">이름 <span class="opt">선택</span></label>
+          <input class="input" id="f-name" name="name" type="text" placeholder="부르고 싶은 이름" maxlength="12" />
+        </div>
+
+        <div class="field">
+          <span class="field-label">성별</span>
+          <div class="chip-row" id="genderRow" role="radiogroup" aria-label="성별">
+            <button class="chip is-on" type="button" data-gender="여성" role="radio" aria-checked="true">여성</button>
+            <button class="chip" type="button" data-gender="남성" role="radio" aria-checked="false">남성</button>
+            <button class="chip" type="button" data-gender="" role="radio" aria-checked="false">선택 안 함</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">달력</span>
+          <div class="seg" id="calSeg" role="radiogroup" aria-label="양력 음력">
+            <button class="seg-btn is-on" type="button" data-cal="solar" role="radio" aria-checked="true">양력</button>
+            <button class="seg-btn" type="button" data-cal="lunar" role="radio" aria-checked="false">음력</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">생년월일</span>
+          <div class="date-row">
+            <div class="select-wrap">
+              <select class="select" id="f-year" aria-label="태어난 해"></select>
+              <span class="select-unit">년</span>
+            </div>
+            <div class="select-wrap">
+              <select class="select" id="f-month" aria-label="태어난 달"></select>
+              <span class="select-unit">월</span>
+            </div>
+            <div class="select-wrap">
+              <select class="select" id="f-day" aria-label="태어난 일"></select>
+              <span class="select-unit">일</span>
+            </div>
+          </div>
+          <label class="check" id="leapWrap" hidden>
+            <input type="checkbox" id="f-leap" />
+            <span>윤달이에요</span>
+          </label>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="f-hour">태어난 시간</label>
+          <div class="select-wrap">
+            <select class="select" id="f-hour" aria-label="태어난 시간"></select>
+          </div>
+          <p class="hint" id="hourHint">모르면 <b>시간 모름</b>을 고르세요. 시주를 뺀 여섯 글자로 풀어드려요.</p>
+        </div>
+
+        <button class="btn btn-primary" type="submit" id="btnSaju">
+          <span id="btnSajuLabel">내 사주 보기</span>
+          <span class="btn-arrow" aria-hidden="true">→</span>
+        </button>
+        <p class="fine">입력한 정보는 서버로 전송되지 않고 브라우저 안에서만 계산됩니다.</p>
+      </form>
+    </section>
+
+    <!-- ═══════════ 사주 결과 ═══════════ -->
+    <section class="screen" id="screen-saju-result">
+      <div class="section-head">
+        <button class="back" type="button" data-go="#/saju" aria-label="뒤로">‹</button>
+        <div>
+          <p class="kicker" id="resKicker">사주 리포트</p>
+          <h2 id="res-title">당신의 원국</h2>
+        </div>
+      </div>
+      <div id="sajuResult" class="result"></div>
+    </section>
+
+    <!-- ═══════════ 점성술 결과 ═══════════ -->
+    <section class="screen" id="screen-astro-result">
+      <div class="section-head">
+        <button class="back" type="button" data-go="#/saju" aria-label="뒤로">‹</button>
+        <div>
+          <p class="kicker">서양 점성술</p>
+          <h2>별이 그린 당신의 지도</h2>
+        </div>
+      </div>
+      <div id="astroResult" class="result"></div>
+    </section>
+
+    <!-- ═══════════ 자미두수 결과 ═══════════ -->
+    <section class="screen" id="screen-ziwei-result">
+      <div class="section-head">
+        <button class="back" type="button" data-go="#/saju" aria-label="뒤로">‹</button>
+        <div>
+          <p class="kicker">자미두수</p>
+          <h2>명궁과 열두 궁의 지도</h2>
+        </div>
+      </div>
+      <div id="ziweiResult" class="result"></div>
+    </section>
+
+    <!-- ═══════════ 타로 주제 선택 ═══════════ -->
+    <section class="screen" id="screen-tarot">
+      <div class="section-head">
+        <button class="back" type="button" data-go="#/" aria-label="뒤로">‹</button>
+        <div>
+          <p class="kicker">타로 카드</p>
+          <h2>무엇이 궁금한가요?</h2>
+        </div>
+      </div>
+      <p class="lead">주제를 고르면 카드가 펼쳐져요. 마음속으로 질문을 한 번 정해두면 해석이 더 잘 읽힙니다.</p>
+      <div class="topic-grid" id="topicGrid"></div>
+      <p class="fine center">타로는 정답이 아니라, 스스로 답을 찾기 위한 거울이에요.</p>
+    </section>
+
+    <!-- ═══════════ 타로 뽑기 ═══════════ -->
+    <section class="screen" id="screen-tarot-read">
+      <div class="section-head">
+        <button class="back" type="button" data-go="#/tarot" aria-label="뒤로">‹</button>
+        <div>
+          <p class="kicker" id="read-topic">타로</p>
+          <h2 id="readTitle">카드 세 장을 골라주세요</h2>
+        </div>
+      </div>
+      <div class="pick-status">
+        <span class="pick-count"><b id="pickNum">0</b> / 3</span>
+        <span class="pick-hint" id="pickHint">첫 번째 카드를 골라주세요</span>
+      </div>
+
+      <div class="deck-stage">
+        <div class="deck" id="deck"></div>
+        <div class="deck-glow" aria-hidden="true"></div>
+      </div>
+
+      <div class="picked-row" id="pickedRow"></div>
+
+      <div class="deck-actions">
+        <button class="btn btn-ghost" type="button" id="btnShuffle">다시 섞기</button>
+      </div>
+
+      <div id="tarotResult" class="result"></div>
+    </section>
+
+    <!-- ═══════════ 유료 상품 상세 ═══════════ -->
+    <section class="screen" id="screen-product">
+      <div class="section-head">
+        <button class="back" type="button" data-go="#/" aria-label="뒤로">‹</button>
+        <div>
+          <p class="kicker">월하 유료 리포트</p>
+          <h2>리포트 미리보기</h2>
+        </div>
+      </div>
+      <div id="productBody" class="product"></div>
+    </section>
+
+    <!-- ═══════════ 후기 전체 ═══════════ -->
+    <section class="screen" id="screen-reviews">
+      <div class="section-head">
+        <button class="back" type="button" data-go="#/" aria-label="뒤로">‹</button>
+        <div>
+          <p class="kicker">먼저 읽어본 사람들</p>
+          <h2>남겨주신 후기</h2>
+        </div>
+      </div>
+      <p class="lead">광고 없이, 실제로 풀이를 본 분들이 남긴 이야기만 모았어요.</p>
+      <div id="reviewList" class="review-list"></div>
+    </section>
+
+  </main>
+
+  <footer class="site-foot">
+    <p><b data-brand>월하</b> · 재미와 참고를 위한 운세 콘텐츠입니다. 중요한 결정은 스스로의 판단으로 해주세요.</p>
+    <p class="foot-link"><a href="https://litt.ly/wolha.saju" target="_blank" rel="noopener noreferrer">1:1 맞춤 리포트 · 상담 신청</a> · <a href="#/reviews">후기 모아보기</a></p>
+  </footer>
+</div>
+
+<a class="sticky-cta" id="stickyCta" href="https://litt.ly/wolha.saju" target="_blank" rel="noopener noreferrer" hidden>
+  <span class="sc-spark" aria-hidden="true">🌙</span>
+  <span class="sc-body">
+    <b>1:1 심층 리포트 받기</b>
+    <em>990원~ · 리틀리에서 바로</em>
+  </span>
+  <span class="sc-arrow" aria-hidden="true">→</span>
+</a>
+
+<div class="nav-strip" aria-hidden="true"></div>
+<nav class="bottom-nav" aria-label="주요 메뉴">
+  <a class="bn-item" href="#/" data-nav-home>
+    <span class="bn-ico" aria-hidden="true">☾</span><span>홈</span>
+  </a>
+  <a class="bn-item" href="#/saju" data-nav-saju>
+    <span class="bn-ico" aria-hidden="true">四</span><span>사주</span>
+  </a>
+  <a class="bn-item" href="#/tarot" data-nav-tarot>
+    <span class="bn-ico" aria-hidden="true">塔</span><span>타로</span>
+  </a>
+  <a class="bn-item" href="https://litt.ly/wolha.saju" target="_blank" rel="noopener noreferrer">
+    <span class="bn-ico" aria-hidden="true">✉</span><span>1:1 상담</span>
+  </a>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../vendor/korean-lunar-calendar.min.js"></script>
+<script src="../engine.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>

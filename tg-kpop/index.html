@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<!-- ⚠️ 이 파일은 telegram-build/make_tg_kpop.py 가 work/kpop-korean-agentic-web/index.html 에서
+     자동 생성합니다. 직접 고치지 말고 원본을 고친 뒤 다시 생성하세요. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fan Korean — sing the line before you understand it</title>
+  <meta name="description" content="Break a K-pop line into syllable blocks, romanisation and sound changes in your browser, then let three agents teach the grammar, the fandom nuance and a line you can say tonight. An open agentic website built on the Worldwide Agentic Web MVP spec.">
+  <meta name="theme-color" content="#0b0e24">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=2026-12-10a">
+  <link rel="canonical" href="https://dayoung-wolha.github.io/kpop-fan-korean/">
+  <script type="module" src="app.js"></script>
+  <script type="module" src="site.js"></script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+/* ── 텔레그램 미니앱 초기화 ──
+   텔레그램 밖(일반 브라우저)에서 열면 window.Telegram 이 없으므로 아무 것도 하지 않고
+   평소 웹앱 그대로 동작합니다. */
+(function () {
+  var tg = window.Telegram && window.Telegram.WebApp;
+  if (!tg) return;
+  document.documentElement.setAttribute('data-tg', '1');
+  try {
+    tg.ready();
+    tg.expand();
+    if (tg.setHeaderColor) tg.setHeaderColor('#0b0e24');
+    if (tg.setBackgroundColor) tg.setBackgroundColor('#0b0e24');
+    if (tg.isVersionAtLeast && tg.isVersionAtLeast('7.7') && tg.disableVerticalSwipes) {
+      tg.disableVerticalSwipes();
+    }
+  } catch (e) {}
+})();
+</script>
+<style>
+/* 텔레그램 안에서만: 상단 고정 헤더가 텔레그램 버튼과 겹치지 않게 살짝 띄운다. */
+html[data-tg='1'] .site-header { padding-top: env(safe-area-inset-top, 0px); }
+html[data-tg='1'] .site-footer { padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+</style>
+<script src="https://sad.adsgram.ai/js/sad.min.js"></script>
+<script>
+/* ── AdsGram 광고 (텔레그램 안에서만 동작) ──
+   노출 지점: 'Break it down'으로 스튜디오 결과(음절 분해·로마자·음운변화)가 처음 나올 때 1회.
+   텔레그램 밖(일반 브라우저)에서는 window.Telegram 이 없어 아무 것도 하지 않는다. */
+(function () {
+  var BLOCK_ID = 'int-65154';
+  var fired = false;
+  window.__tgAdShow = function () {
+    if (fired) return;
+    fired = true;
+    try {
+      if (!window.Adsgram || !window.Telegram || !window.Telegram.WebApp) return;
+      window.Adsgram.init({ blockId: BLOCK_ID }).show().catch(function () {});
+    } catch (e) {}
+  };
+  document.addEventListener('DOMContentLoaded', function () {
+    var out = document.getElementById('studio-out');
+    if (!out) return;
+    new MutationObserver(function () {
+      if (out.querySelector('.placeholder')) return;
+      var t = (out.textContent || '').replace(/\s+/g, ' ').trim();
+      if (t.length > 40) window.__tgAdShow();
+    }).observe(out, { childList: true, subtree: true });
+  });
+})();
+</script>
+</head>
+<body>
+  <a class="skip" href="#studio">Skip to the studio</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./">
+        <span class="brand-mark">덕</span>
+        <span class="brand-text">Fan Korean<small>K-pop lyrics &amp; fandom tutor</small></span>
+      </a>
+      <nav class="site-nav" aria-label="Sections">
+        <a href="#studio">Break a line down</a>
+        <a href="#dictionary">130 cards</a>
+        <a href="#assistant">Ask the tutor</a>
+        <a href="#network">The network</a>
+        <a href="https://github.com/dayoung-wolha/kpop-fan-korean" rel="noopener">Source</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-glow g1"></div>
+      <div class="hero-glow g2"></div>
+      <div class="wrap hero-inner">
+        <p class="eyebrow">Open Agentic Web Challenge · Cognizant × MIT NANDA × Mozilla Otari × AWS</p>
+        <h1>Sing the line<br><span>before you understand it.</span></h1>
+        <p class="lede">
+          Paste one line of Korean. This page breaks it into syllable blocks, sounds it out with the
+          changes Korean really makes between letters, and scores how hard it is — <strong>all in your
+          browser</strong>. Then three agents take over: the grammar, the fandom nuance, and a line you can
+          actually say tonight.
+        </p>
+        <p class="hero-actions">
+          <a class="button" href="#studio">Break a line down</a>
+          <a class="button ghost" href="#dictionary">Browse the 130 cards</a>
+        </p>
+        <ul class="hero-facts">
+          <li><span>130</span> cards the agents cannot invent</li>
+          <li><span>3</span> agents in one public JSON network</li>
+          <li><span>BYOK</span> your model, your key</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="studio" class="wrap section" aria-labelledby="studio-title">
+      <h2 id="studio-title" class="section-title"><span class="step">1</span> The studio</h2>
+      <p class="section-note">This part works without the assistant: the page itself is the product.</p>
+
+      <form id="line-form" class="line-form" novalidate>
+        <label class="field wide">
+          <span>One line of Korean</span>
+          <input type="text" id="line-input" name="line" autocomplete="off" maxlength="160"
+                 placeholder="너의 목소리가 나를 깨워" aria-describedby="line-hint">
+        </label>
+        <p id="line-hint" class="field-hint">Hangul only, up to 160 characters. Use your own line or a fan-style line — this site never reproduces a released song's lyrics.</p>
+        <p class="form-actions">
+          <button type="submit" class="button">Break it down</button>
+        </p>
+        <div id="demo-chips" class="demo-chips"></div>
+      </form>
+
+      <div id="studio-out" class="result" aria-live="polite">
+        <p class="placeholder">Your syllable blocks, romanisation, sound changes and difficulty appear here.</p>
+      </div>
+
+      <article class="panel practice-panel" aria-labelledby="practice-title">
+        <header class="panel-head">
+          <h3 id="practice-title">Practise one card</h3>
+          <p>A card from the book turns into four drills, built by the page's own engine.</p>
+        </header>
+        <div id="practice-out" class="practice" aria-live="polite">
+          <p class="placeholder">Press <strong>Practise</strong> on any card in the dictionary, or ask the tutor for practice with a word.</p>
+        </div>
+      </article>
+    </section>
+
+    <section id="dictionary" class="wrap section" aria-labelledby="dict-title">
+      <h2 id="dict-title" class="section-title"><span class="step">2</span> The 130 cards</h2>
+      <p class="section-note">
+        100 expressions in ten themes, plus the 30 fandom slang words fans actually type. Every card keeps
+        the book's Hangul, romanisation, English meaning, nuance and Do / Don't — the same data the agents read.
+      </p>
+
+      <form id="dict-form" class="dict-form" novalidate>
+        <label class="field grow">
+          <span>Search</span>
+          <input type="search" id="dict-query" placeholder="응원, 최애, comeback, light stick…" autocomplete="off">
+        </label>
+        <label class="field">
+          <span>Theme</span>
+          <select id="dict-theme">
+            <option value="0">All ten themes</option>
+          </select>
+        </label>
+        <div class="kind-tabs" role="tablist" aria-label="Shelves">
+          <button type="button" class="tab active" data-kind="all">Everything</button>
+          <button type="button" class="tab" data-kind="expressions">100 expressions</button>
+          <button type="button" class="tab" data-kind="slang">30 slang words</button>
+        </div>
+      </form>
+
+      <div id="dict-out" class="lib" aria-live="polite"></div>
+    </section>
+
+    <section id="lesson" class="wrap section" aria-labelledby="lesson-title">
+      <h2 id="lesson-title" class="section-title"><span class="step">3</span> Your lesson</h2>
+      <p class="section-note">
+        The blocks and the score are facts. The lesson is the part that needs a teacher — ask the agents below,
+        and what they write lands here.
+      </p>
+      <article class="panel lesson-panel">
+        <div id="lesson-out" class="lesson" aria-live="polite">
+          <p class="placeholder">
+            Nothing written yet. Break a line down above, then ask the tutor for a lesson — or take one card
+            from the dictionary and practise it.
+          </p>
+        </div>
+        <p class="lesson-actions">
+          <button type="button" id="clear-lesson" class="button ghost small" hidden>Clear this lesson</button>
+        </p>
+      </article>
+    </section>
+
+    <section id="assistant" class="wrap section assistant" aria-labelledby="assistant-title">
+      <h2 id="assistant-title" class="section-title"><span class="step">4</span> Ask the tutor</h2>
+      <p class="assistant-lede">
+        Three agents work on one line: a lyrics and grammar tutor, a fandom culture explainer, and a coach who
+        gives you a sentence to say. Each of them calls this page's own tools, so no one has to invent a
+        syllable, a romanisation or an expression.
+      </p>
+      <p class="assistant-note">Your messages, and the page data the agents read, go to the AI provider you choose in the settings below. The line you type is analysed here and is only sent to a model when you ask for a lesson.</p>
+      <p id="assistant-status" role="status">Connecting the tutor… If this message stays, the tutor could not load. You can still use the studio and the dictionary.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+
+    <section id="network" class="wrap section network" aria-labelledby="network-title">
+      <h2 id="network-title" class="section-title">The network behind the tutor</h2>
+      <p class="section-note">
+        One public JSON file describes the whole team. The visitor's browser loads it and runs it — no agent
+        server, and no API key of ours.
+      </p>
+      <ol class="agent-line">
+        <li>
+          <span class="agent-role">Front agent · tutor</span>
+          <strong>lyric_tutor</strong>
+          <p>Calls <code>website_analyze_line</code> for the blocks, the romanisation and the score, then explains the grammar and routes the rest of the work.</p>
+        </li>
+        <li>
+          <span class="agent-role">Specialist</span>
+          <strong>fandom_explainer</strong>
+          <p>Calls <code>website_lookup_library</code> for the 30 slang words and the 100 expressions, and explains the nuance, the etiquette and when not to say it.</p>
+        </li>
+        <li>
+          <span class="agent-role">Specialist · coach</span>
+          <strong>cheer_coach</strong>
+          <p>Calls <code>website_build_practice</code> for drills built from the card, writes the line the visitor can say today, and calls <code>website_publish_lesson</code> to put the lesson on this page.</p>
+        </li>
+      </ol>
+      <div class="spec-grid">
+        <div>
+          <h3>Open by design</h3>
+          <ul>
+            <li><a href="agent-manifest.json">agent-manifest.json</a> — the site's public index</li>
+            <li><a href="kpop_fan_korean.network.json">kpop_fan_korean.network.json</a> — the resolved network</li>
+            <li><a href="bridge/action-bridge.html">bridge/action-bridge.html</a> — how other agentic sites call the engine</li>
+            <li><a href="https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/worldwide_agentic_web_mvp_spec.md" rel="noopener">Worldwide Agentic Web MVP spec</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3>What this tutor will not do</h3>
+          <ul>
+            <li>It does not reproduce released song lyrics, or name an artist, group, song or broadcast.</li>
+            <li>It does not sell tickets, join fan clubs, take payments or keep accounts.</li>
+            <li>It keeps your line in this browser. Nothing is stored on a server.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section ebook" aria-labelledby="ebook-title">
+      <div class="ebook-card">
+        <div>
+          <p class="kicker">The book behind the tutor</p>
+          <h2 id="ebook-title">K-Pop Fan Korean 100</h2>
+          <p class="ebook-lede">
+            100 expressions in ten fan themes plus the 30 slang words, in a 54-page PDF with a full answer key,
+            handwriting pages and a 14-day plan. Every card in this tutor comes from it.
+          </p>
+        </div>
+        <div class="ebook-actions">
+          <a class="button" href="https://dayoungkorean.gumroad.com/l/kpop-fan-korean-100" rel="noopener">Get the e-book · $6.99</a>
+          <a class="button ghost" href="https://litt.ly/wolha.saju" rel="noopener">More from Wolha 月下</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>
+        <strong>Fan Korean</strong> · an open agentic website · MIT licensed ·
+        <a href="https://github.com/dayoung-wolha/kpop-fan-korean" rel="noopener">source on GitHub</a>
+      </p>
+      <p class="fine">
+        Romanisation follows the National Institute of Korean Language style with the main sound changes shown;
+        it is a study guide. Cards from <em>K-Pop Fan Korean 100</em> (2nd edition, 2026).
+        Built for the Open Agentic Web Challenge, 2027.
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
