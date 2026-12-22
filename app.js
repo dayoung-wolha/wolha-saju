@@ -2192,7 +2192,7 @@ const CONFIG = {
         <span class="cr-top"><b class="cr-name">${r.name}</b><span class="cr-price">${PRICE_LABEL(r.price)}</span></span>
         <span class="cr-full">${r.full}</span>
         <span class="cr-line">${r.line}</span>
-        <span class="cr-state">${unlocked ? '🔓 무료로 열림 · 바로 보기 →' : '🔒 이용권 1종에 미포함 · 리틀리에서 보기 ↗'}</span>
+        <span class="cr-state">${unlocked ? '✦ 무료로 열림 · 바로 보기 →' : '🔒 이용권 1종에 미포함 · 리틀리에서 보기 ↗'}</span>
       </span>
     </a>`;
   }
