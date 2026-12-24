@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="light" />
 <title>1분 번아웃 테스트</title>
 <link rel="stylesheet" href="./toss-kit.css" />
-<link rel="stylesheet" href="./styles.css" />
+<link rel="stylesheet" href="./styles.css?v=2" />
 <style>/* 와플 버전: 토스 알림 동의 카드는 숨김 */
 .notify-card{display:none !important;}</style>
 </head>
@@ -102,6 +102,11 @@
       <p class="tip-sub" id="tip-sub"></p>
     </article>
 
+    <div class="help-card" id="res-help" hidden>
+      <p class="help-t">혼자 견디지 않아도 돼요</p>
+      <p class="help-b">이런 마음이 2주 넘게 이어지면 전문가 상담을 받아 보세요. 정신건강 위기상담 전화는 국번 없이 <a href="tel:109">109</a>(24시간)이고, 가까운 정신건강복지센터에서도 무료로 상담할 수 있어요.</p>
+    </div>
+
     <div class="plan-card" id="plan-lock">
       <p class="plan-t">상황별 맞춤 회복 플랜</p>
       <p class="plan-b" id="plan-b">광고를 보면 이 유형에 맞는 회복 팁 3개와 오늘 해볼 체크리스트가 열려요.</p>
@@ -152,7 +157,7 @@
 
 <script src="https://waffleweb.co/sdk.js" async></script>
 <script src="./toss-kit.js"></script>
-<script src="./app.js"></script>
+<script src="./app.js?v=2"></script>
 <script>
 /* 웹(와플) 배포용 — 토스 앱 밖에서는 알림 동의를 켤 수 없어 알림 카드를 숨깁니다. */
 if (!window.ReactNativeWebView) {

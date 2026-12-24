@@ -307,6 +307,17 @@ body { padding-bottom: env(safe-area-inset-bottom); }
 .tip-text { margin: 0; font-size: 14.5px; line-height: 1.62; font-weight: 700; color: #43291F; }
 .tip-sub { margin: 8px 0 0; font-size: 11.8px; color: #A07B6A; font-weight: 500; }
 
+.help-card {
+  margin-top: 16px;
+  background: #EEF5F8;
+  border: 1.4px solid #CFE0E8;
+  border-radius: 18px;
+  padding: 15px 16px;
+}
+.help-t { margin: 0 0 5px; font-size: 13.5px; font-weight: 800; color: #2D5568; }
+.help-b { margin: 0; font-size: 12.8px; line-height: 1.6; color: #3E5E6E; font-weight: 500; }
+.help-b a { color: #1F5A75; font-weight: 800; text-decoration: underline; }
+
 /* ── 리워드 플랜 ──────────────────────────── */
 .plan-card {
   margin-top: 26px;

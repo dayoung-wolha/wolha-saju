@@ -174,8 +174,9 @@ const SajuEngine = (() => {
     let monthBranch = 2;
     for (let k = 0; k < MONTH_SEQ.length; k++) {
       const lon = MONTH_SEQ[k];
-      // 소한(285)은 1월, 나머지는 같은 해. 입춘 이전이면 전년도 꼬리(축월)로 처리
-      const yr = (lon === 285) ? sajuYear : sajuYear;
+      // 소한(285)은 이듬해 1월, 나머지는 같은 해. 입춘 이전이면 전년도 꼬리(축월)로 처리
+      // (소한을 sajuYear로 잡으면 12월 대설~1월 소한 사이 출생이 축월로 한 달 앞당겨짐)
+      const yr = (lon === 285) ? sajuYear + 1 : sajuYear;
       const jd = termKST(yr, lon);
       if (jdBirth >= jd) monthBranch = MONTH_BRANCH[k];
       else break;
